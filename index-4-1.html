@@ -1,0 +1,2920 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>HERRY STORE — Digital Store</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+--red:#e50914;
+--red2:#ff3038;
+--bg:#080808;
+--card:#111;
+--card2:#171717;
+--text:#fff;
+--muted:#aaa;
+--line:#252525;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+font-family:Arial,Helvetica,sans-serif;
+background:var(--bg);
+color:var(--text);
+line-height:1.6;
+}
+
+a{text-decoration:none;color:inherit}
+
+button,input,textarea,select{font:inherit}
+
+.container{
+width:min(1120px,92%);
+margin:auto;
+}
+
+header{
+position:sticky;
+top:0;
+z-index:50;
+background:rgba(8,8,8,.94);
+backdrop-filter:blur(12px);
+border-bottom:1px solid var(--line);
+}
+
+.nav{
+height:72px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+font-weight:800;
+font-size:19px;
+}
+
+.logo img{
+width:42px;
+height:42px;
+object-fit:contain;
+border-radius:8px;
+background:#050505;
+}
+
+.logo span{color:var(--red)}
+
+nav{
+display:flex;
+gap:18px;
+align-items:center;
+}
+
+nav a{
+color:#ddd;
+font-size:14px;
+}
+
+nav a:hover{color:#fff}
+
+.menu{
+display:none;
+background:none;
+border:0;
+color:#fff;
+font-size:28px;
+}
+
+.btn{
+border:0;
+border-radius:10px;
+padding:12px 18px;
+cursor:pointer;
+font-weight:700;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:8px;
+}
+
+.btn-red{
+background:var(--red);
+color:#fff;
+}
+
+.btn-red:hover{background:var(--red2)}
+
+.btn-dark{
+background:#191919;
+color:#fff;
+border:1px solid #333;
+}
+
+.hero{
+padding:80px 0 55px;
+background:
+radial-gradient(
+circle at 75% 20%,
+rgba(229,9,20,.18),
+transparent 32%
+);
+}
+
+.hero-grid{
+display:grid;
+grid-template-columns:1.2fr .8fr;
+gap:45px;
+align-items:center;
+}
+
+.badge{
+display:inline-block;
+background:#21090b;
+color:#ff6269;
+border:1px solid #54151a;
+padding:7px 12px;
+border-radius:30px;
+font-size:12px;
+font-weight:700;
+margin-bottom:18px;
+}
+
+h1{
+font-size:clamp(40px,7vw,76px);
+line-height:1.02;
+margin-bottom:18px;
+}
+
+h1 span{color:var(--red)}
+
+.hero p{
+color:#bbb;
+max-width:680px;
+font-size:17px;
+}
+
+.actions{
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+margin-top:28px;
+}
+
+.hero-card{
+background:linear-gradient(145deg,#151515,#090909);
+border:1px solid #2b2b2b;
+border-radius:24px;
+padding:22px;
+box-shadow:0 20px 70px rgba(0,0,0,.35);
+}
+
+.hero-card img{
+width:100%;
+aspect-ratio:1/1;
+object-fit:contain;
+border-radius:18px;
+background:#050505;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:12px;
+margin-top:18px;
+}
+
+.stat{
+background:#121212;
+border:1px solid #292929;
+border-radius:14px;
+padding:14px;
+text-align:center;
+}
+
+.stat b{font-size:20px}
+
+.stat small{
+display:block;
+color:#999;
+}
+
+section{padding:70px 0}
+
+.section-head{
+display:flex;
+justify-content:space-between;
+gap:20px;
+align-items:end;
+margin-bottom:28px;
+}
+
+.section-head h2{font-size:34px}
+
+.section-head p{
+color:#999;
+max-width:650px;
+}
+
+.filters{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+margin-bottom:22px;
+}
+
+.filter{
+background:#141414;
+border:1px solid #292929;
+color:#ccc;
+border-radius:30px;
+padding:8px 14px;
+cursor:pointer;
+}
+
+.filter.active,
+.filter:hover{
+background:var(--red);
+color:#fff;
+border-color:var(--red);
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px;
+}
+
+.card{
+background:var(--card);
+border:1px solid #252525;
+border-radius:18px;
+padding:20px;
+transition:.2s;
+position:relative;
+overflow:hidden;
+}
+
+.card:hover{
+transform:translateY(-4px);
+border-color:#4a4a4a;
+}
+
+.icon{
+width:48px;
+height:48px;
+border-radius:13px;
+background:#21090b;
+color:#ff4c55;
+display:grid;
+place-items:center;
+font-size:24px;
+margin-bottom:15px;
+}
+
+.card h3{
+font-size:19px;
+margin-bottom:8px;
+}
+
+.card p{
+color:#999;
+font-size:14px;
+min-height:66px;
+}
+
+.card .btn{width:100%}
+
+.detail-list{
+display:grid;
+gap:10px;
+margin:18px 0;
+}
+
+.detail-item{
+background:#111;
+border:1px solid #292929;
+border-radius:13px;
+padding:14px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+}
+
+.detail-item b{font-size:15px}
+
+.detail-item span{
+color:var(--red2);
+font-weight:800;
+white-space:nowrap;
+}
+
+.detail-note{
+color:#aaa;
+font-size:13px;
+line-height:1.6;
+margin-bottom:15px;
+}
+
+.promo{
+background:linear-gradient(110deg,#5c080d,#160708);
+border:1px solid #7b171d;
+border-radius:20px;
+padding:25px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+}
+
+.promo h3{font-size:26px}
+
+.promo p{color:#ddd}
+
+.work-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px;
+}
+
+.work{
+background:#111;
+border:1px solid #282828;
+border-radius:18px;
+overflow:hidden;
+}
+
+.work img{
+width:100%;
+height:190px;
+object-fit:cover;
+background:#181818;
+}
+
+.work div{padding:16px}
+
+.work p{
+color:#999;
+font-size:13px;
+}
+
+.steps{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:12px;
+}
+
+.step{
+background:#111;
+border:1px solid #272727;
+border-radius:15px;
+padding:18px;
+}
+
+.step b{
+color:var(--red);
+font-size:25px;
+}
+
+.step h4{margin:6px 0}
+
+.step p{
+color:#999;
+font-size:13px;
+}
+
+.faq{
+border:1px solid #282828;
+border-radius:15px;
+overflow:hidden;
+}
+
+.faq details{
+padding:17px 20px;
+background:#111;
+border-bottom:1px solid #252525;
+}
+
+.faq details:last-child{border-bottom:0}
+
+.faq summary{
+cursor:pointer;
+font-weight:700;
+}
+
+.faq p{
+color:#999;
+padding-top:10px;
+}
+
+footer{
+border-top:1px solid #222;
+padding:35px 0;
+color:#888;
+}
+
+.foot{
+display:flex;
+justify-content:space-between;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.modal{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.78);
+display:none;
+align-items:center;
+justify-content:center;
+padding:18px;
+z-index:100;
+}
+
+.modal.show{display:flex}
+
+.modal-box{
+width:min(600px,100%);
+max-height:90vh;
+overflow:auto;
+background:#111;
+border:1px solid #333;
+border-radius:20px;
+padding:24px;
+}
+
+.modal-head{
+display:flex;
+justify-content:space-between;
+gap:15px;
+align-items:center;
+margin-bottom:18px;
+}
+
+.close{
+background:none;
+border:0;
+color:#aaa;
+font-size:27px;
+cursor:pointer;
+}
+
+.form{
+display:grid;
+gap:12px;
+}
+
+.form label{
+font-size:13px;
+color:#bbb;
+}
+
+.form input,
+.form textarea,
+.form select{
+width:100%;
+background:#090909;
+color:#fff;
+border:1px solid #333;
+border-radius:10px;
+padding:12px;
+outline:none;
+}
+
+.form textarea{
+min-height:100px;
+resize:vertical;
+}
+
+.form input:focus,
+.form textarea:focus,
+.form select:focus{
+border-color:var(--red);
+}
+
+.admin-panel{display:none}
+
+.admin-panel.show{display:block}
+
+.admin-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+}
+
+.admin-box{
+background:#111;
+border:1px solid #292929;
+border-radius:15px;
+padding:18px;
+}
+
+.admin-box h3{margin-bottom:14px}
+
+.file-preview{
+max-width:100%;
+max-height:180px;
+border-radius:12px;
+margin-top:8px;
+display:none;
+border:1px solid #333;
+}
+
+.admin-actions{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+}
+
+.list{
+display:grid;
+gap:10px;
+}
+
+.list-item{
+background:#171717;
+border:1px solid #292929;
+border-radius:12px;
+padding:13px;
+display:flex;
+justify-content:space-between;
+gap:10px;
+align-items:center;
+}
+
+.list-item small{
+display:block;
+color:#888;
+}
+
+.notice{
+background:#151515;
+border:1px solid #333;
+border-radius:12px;
+padding:12px;
+color:#bbb;
+font-size:13px;
+}
+
+.hidden{display:none!important}
+
+.whatsapp{
+background:#25D366;
+color:#fff;
+}
+
+.whatsapp:hover{
+background:#1fbd5b;
+}
+
+@media(max-width:850px){
+
+nav{display:none}
+
+.menu{display:block}
+
+.hero-grid{
+grid-template-columns:1fr;
+}
+
+.grid{
+grid-template-columns:1fr 1fr;
+}
+
+.work-grid{
+grid-template-columns:1fr 1fr;
+}
+
+.steps{
+grid-template-columns:1fr 1fr;
+}
+
+.admin-grid{
+grid-template-columns:1fr;
+}
+
+}
+
+@media(max-width:560px){
+
+.grid,
+.work-grid,
+.steps{
+grid-template-columns:1fr;
+}
+
+.hero{
+padding-top:50px;
+}
+
+.section-head{
+display:block;
+}
+
+.section-head h2{
+margin-bottom:8px;
+}
+
+.promo{
+display:block;
+}
+
+.promo .btn{
+margin-top:15px;
+}
+
+.stats{
+grid-template-columns:1fr;
+}
+
+.nav{
+height:64px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container nav">
+
+<a href="#home" class="logo">
+<img id="logoImage" src="logo.svg" alt="HERRY STORE">
+<strong id="logoText">HERRY<span>STORE</span></strong>
+</a>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#store">Store</a>
+<a href="#karya">Hasil Karya</a>
+<a href="#faq">FAQ</a>
+<a href="#kontak">Kontak</a>
+<button class="btn btn-red" onclick="openAdmin()">🔐 Admin</button>
+</nav>
+
+<button class="menu" onclick="toggleNav()">☰</button>
+
+</div>
+</header>
+
+
+<main>
+
+<section class="hero" id="home">
+
+<div class="container hero-grid">
+
+<div>
+
+<div class="badge">DIGITAL STORE • GAMING • CREATIVE</div>
+
+<h1>
+<span id="heroName">HERRY</span>
+<span>STORE</span>
+</h1>
+
+<h2 style="font-size:22px;margin-bottom:12px">
+Solusi Digital untuk Server, Gaming & Kreativitasmu.
+</h2>
+
+<p>
+HERRY STORE menyediakan berbagai layanan digital dengan proses cepat,
+harga terjangkau, dan hasil berkualitas.
+Mulai dari top up game, mapping, custom skin, desain,
+Discord, website, hingga berbagai produk digital lainnya.
+</p>
+
+<div class="actions">
+
+<a class="btn btn-red" href="#store">
+🛒 Lihat Produk
+</a>
+
+<a class="btn whatsapp"
+href="https://wa.me/6287841412470"
+target="_blank">
+📱 WhatsApp
+</a>
+
+<a class="btn btn-dark"
+href="https://discord.gg/zUTw4PVfQ"
+target="_blank">
+🎮 Join Discord
+</a>
+
+</div>
+
+</div>
+
+
+<div class="hero-card">
+
+<img id="heroLogo" src="logo.svg" alt="Logo HERRY STORE">
+
+<div class="stats">
+
+<div class="stat">
+<b>Gaming</b>
+<small>Top Up</small>
+</div>
+
+<div class="stat">
+<b>Creative</b>
+<small>Jasa</small>
+</div>
+
+<div class="stat">
+<b>Digital</b>
+<small>Website</small>
+</div>
+
+</div>
+
+</div>
+
+</div>
+</section>
+
+
+<section id="store">
+
+<div class="container">
+
+<div class="section-head">
+
+<div>
+<h2>Store HERRY</h2>
+<p>
+Pilih layanan yang kamu butuhkan.
+Setelah mengisi data, pesanan akan langsung diarahkan ke WhatsApp HERRY STORE.
+</p>
+</div>
+
+</div>
+
+
+<div class="filters">
+
+<button class="filter active" onclick="filterProducts('all',this)">Semua</button>
+
+<button class="filter" onclick="filterProducts('gaming',this)">
+🎮 Gaming
+</button>
+
+<button class="filter" onclick="filterProducts('mapping',this)">
+🔧 Mapping
+</button>
+
+<button class="filter" onclick="filterProducts('discord',this)">
+🤖 Discord
+</button>
+
+<button class="filter" onclick="filterProducts('design',this)">
+🎨 Desain
+</button>
+
+<button class="filter" onclick="filterProducts('website',this)">
+🌐 Website
+</button>
+
+<button class="filter" onclick="filterProducts('premium',this)">
+💎 Premium
+</button>
+
+<button class="filter" onclick="filterProducts('promo',this)">
+📢 Promosi
+</button>
+
+</div>
+
+
+<div class="grid" id="productGrid"></div>
+
+</div>
+</section>
+
+
+<section>
+
+<div class="container">
+
+<div class="promo">
+
+<div>
+
+<h3>🔥 PROMO TERBARU HERRY STORE</h3>
+
+<p id="promoText">
+Harga spesial minggu ini • Konsultasi sebelum order • Pengerjaan sesuai request
+</p>
+
+</div>
+
+<button class="btn btn-red" onclick="openOrder('Promo')">
+Cek Promo
+</button>
+
+</div>
+
+</div>
+</section>
+
+
+<section id="karya">
+
+<div class="container">
+
+<div class="section-head">
+
+<div>
+
+<h2>🖼️ Hasil Karya</h2>
+
+<p>
+Tempat pelanggan melihat hasil mapping, desain,
+skin, website, dan pekerjaan HERRY STORE.
+</p>
+
+</div>
+
+</div>
+
+<div class="work-grid" id="workGrid"></div>
+
+</div>
+</section>
+
+
+<section>
+
+<div class="container">
+
+<div class="section-head">
+
+<div>
+
+<h2>📦 Cara Order</h2>
+
+<p>
+Proses dibuat sederhana agar pelanggan mudah melakukan pemesanan.
+</p>
+
+</div>
+
+</div>
+
+<div class="steps">
+
+<div class="step">
+<b>01</b>
+<h4>Pilih</h4>
+<p>Pilih produk atau jasa.</p>
+</div>
+
+<div class="step">
+<b>02</b>
+<h4>Data</h4>
+<p>Isi data pemesan.</p>
+</div>
+
+<div class="step">
+<b>03</b>
+<h4>Konfirmasi</h4>
+<p>Tekan Pesan Sekarang.</p>
+</div>
+
+<div class="step">
+<b>04</b>
+<h4>WhatsApp</h4>
+<p>WhatsApp otomatis terbuka.</p>
+</div>
+
+<div class="step">
+<b>05</b>
+<h4>Proses</h4>
+<p>Admin memproses pesanan.</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+
+<section id="faq">
+
+<div class="container">
+
+<div class="section-head">
+
+<div>
+
+<h2>❓ FAQ</h2>
+
+<p>Pertanyaan yang sering ditanyakan pelanggan.</p>
+
+</div>
+
+</div>
+
+
+<div class="faq">
+
+<details>
+<summary>Bagaimana cara memesan?</summary>
+<p>
+Pilih produk lalu tekan Pesan Sekarang.
+Isi data pesanan kemudian WhatsApp akan terbuka otomatis
+dengan data pemesanan.
+</p>
+</details>
+
+<details>
+<summary>Apakah mapping bisa request?</summary>
+<p>
+Bisa. Konsep, interior, exterior,
+dan kebutuhan lainnya dapat dibicarakan terlebih dahulu.
+</p>
+</details>
+
+<details>
+<summary>Berapa harga mapping?</summary>
+<p>
+Harga mapping dihitung berdasarkan jumlah object.
+Detail harga tersedia setelah pelanggan memilih layanan mapping.
+</p>
+</details>
+
+<details>
+<summary>Apakah tersedia jasa pembuatan website?</summary>
+<p>
+Ya. Website dapat dibuat untuk toko, server game,
+komunitas, portofolio, bisnis maupun personal.
+</p>
+</details>
+
+<details>
+<summary>Bagaimana menghubungi admin?</summary>
+<p>
+Hubungi WhatsApp HERRY STORE atau Discord resmi.
+</p>
+</details>
+
+</div>
+
+</div>
+</section>
+
+
+<section id="kontak">
+
+<div class="container">
+
+<div class="section-head">
+
+<div>
+
+<h2>📞 Hubungi HERRY STORE</h2>
+
+<p>
+Butuh bantuan sebelum order?
+Hubungi kami melalui WhatsApp atau Discord.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="card" style="max-width:700px">
+
+<h3>📱 WhatsApp HERRY STORE</h3>
+
+<p>
+Nomor WhatsApp:
+<strong style="color:#25D366">
++62 878-4141-2470
+</strong>
+</p>
+
+<div class="actions">
+
+<a class="btn whatsapp"
+href="https://wa.me/6287841412470"
+target="_blank">
+📱 Chat WhatsApp
+</a>
+
+<a class="btn btn-dark"
+href="https://discord.gg/zUTw4PVfQ"
+target="_blank">
+🎮 Join Discord
+</a>
+
+</div>
+
+</div>
+
+</div>
+</section>
+
+
+<section id="admin" class="admin-panel">
+
+<div class="container">
+
+<div class="section-head">
+
+<div>
+
+<h2>⚙️ Admin Panel</h2>
+
+<p>
+Kelola nama toko, logo, promo, produk,
+hasil karya dan pesanan.
+</p>
+
+</div>
+
+<button class="btn btn-dark" onclick="logoutAdmin()">
+Keluar
+</button>
+
+</div>
+
+
+<div class="admin-grid">
+
+
+<!-- PENGATURAN TOKO -->
+
+<div class="admin-box">
+
+<h3>🏪 Pengaturan Toko</h3>
+
+<div class="form">
+
+<label>Nama toko</label>
+
+<input
+id="storeNameInput"
+placeholder="HERRY STORE"
+>
+
+<label>Logo toko</label>
+
+<input
+id="logoFile"
+type="file"
+accept="image/*"
+onchange="previewLogo(event)"
+>
+
+<img
+id="logoPreview"
+class="file-preview"
+alt="Preview logo"
+>
+
+<button
+class="btn btn-red"
+onclick="saveStoreSettings()">
+💾 Simpan Pengaturan
+</button>
+
+</div>
+
+</div>
+
+
+<!-- PROMO -->
+
+<div class="admin-box">
+
+<h3>📢 Pengaturan Promo</h3>
+
+<div class="form">
+
+<label>Teks promo</label>
+
+<input
+id="adminPromo"
+placeholder="Tulis promo..."
+>
+
+<button
+class="btn btn-red"
+onclick="savePromo()">
+Simpan Promo
+</button>
+
+</div>
+
+</div>
+
+
+<!-- KARYA -->
+
+<div class="admin-box">
+
+<h3>🖼️ Tambah Hasil Karya</h3>
+
+<div class="form">
+
+<label>Nama karya</label>
+
+<input
+id="workName"
+placeholder="Contoh: Mapping Kota"
+>
+
+<label>Upload gambar</label>
+
+<input
+id="workFile"
+type="file"
+accept="image/*"
+onchange="previewWorkImage(event)"
+>
+
+<img
+id="workPreview"
+class="file-preview"
+alt="Preview"
+>
+
+<label>Deskripsi</label>
+
+<textarea
+id="workDesc"
+placeholder="Deskripsi singkat">
+</textarea>
+
+<button
+class="btn btn-red"
+onclick="addWork()">
+Tambah Karya
+</button>
+
+</div>
+
+</div>
+
+
+<!-- PRODUK -->
+
+<div class="admin-box">
+
+<h3>📦 Tambah Produk</h3>
+
+<div class="form">
+
+<label>Nama produk</label>
+
+<input
+id="newProductName"
+placeholder="Nama produk"
+>
+
+<label>Kategori</label>
+
+<select id="newProductCat">
+
+<option value="gaming">
+🎮 Gaming / Top Up
+</option>
+
+<option value="mapping">
+🔧 Mapping
+</option>
+
+<option value="design">
+🎨 Desain / Skin
+</option>
+
+<option value="discord">
+🤖 Discord
+</option>
+
+<option value="website">
+🌐 Website
+</option>
+
+<option value="premium">
+💎 Premium
+</option>
+
+<option value="promo">
+📢 Promosi
+</option>
+
+</select>
+
+<label>Harga</label>
+
+<input
+id="newProductPrice"
+placeholder="Rp25.000"
+>
+
+<label>Deskripsi</label>
+
+<textarea
+id="newProductDesc"
+placeholder="Deskripsi produk">
+</textarea>
+
+<button
+class="btn btn-red"
+onclick="addProduct()">
+Tambah Produk
+</button>
+
+</div>
+
+</div>
+
+
+<!-- DAFTAR PRODUK -->
+
+<div class="admin-box" style="grid-column:1/-1">
+
+<h3>📦 Produk Tambahan</h3>
+
+<div
+class="list"
+id="adminProductList">
+</div>
+
+</div>
+
+
+<!-- DAFTAR KARYA -->
+
+<div class="admin-box" style="grid-column:1/-1">
+
+<h3>📋 Daftar Hasil Karya</h3>
+
+<div
+class="list"
+id="adminWorkList">
+</div>
+
+</div>
+
+
+<!-- PESANAN -->
+
+<div class="admin-box" style="grid-column:1/-1">
+
+<h3>🛒 Pesanan</h3>
+
+<div class="notice">
+
+Pesanan pelanggan sekarang langsung dikirim ke WhatsApp.
+Riwayat pesanan browser tidak digunakan sebagai sistem utama.
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+</section>
+
+</main>
+
+
+<footer>
+
+<div class="container foot">
+
+<div>
+
+<strong>
+HERRY<span style="color:#e50914">STORE</span>
+</strong>
+
+<br>
+
+Satu Tempat, Berbagai Kebutuhan Digital.
+
+<br>
+
+📱 +62 878-4141-2470
+
+</div>
+
+<div>
+© 2026 HERRY STORE
+</div>
+
+</div>
+
+</footer>
+
+
+<!-- MODAL ORDER -->
+
+<div class="modal" id="orderModal">
+
+<div class="modal-box">
+
+<div class="modal-head">
+
+<h2>🛒 Pesan Sekarang</h2>
+
+<button
+class="close"
+onclick="closeModal('orderModal')">
+×
+</button>
+
+</div>
+
+
+<form
+class="form"
+onsubmit="submitOrder(event)"
+>
+
+<label>Nama</label>
+
+<input
+id="customerName"
+required
+placeholder="Nama kamu"
+>
+
+
+<label>Nomor WhatsApp</label>
+
+<input
+id="customerPhone"
+type="tel"
+required
+placeholder="Contoh: 087812345678"
+>
+
+
+<label>Username Discord</label>
+
+<input
+id="customerDiscord"
+placeholder="Username Discord"
+>
+
+
+<label>Produk</label>
+
+<input
+id="customerProduct"
+readonly
+>
+
+
+<label>Detail / Request</label>
+
+<textarea
+id="customerDetail"
+required
+placeholder="Tuliskan kebutuhan atau request kamu">
+</textarea>
+
+
+<label>Catatan tambahan</label>
+
+<textarea
+id="customerNote"
+placeholder="Catatan tambahan">
+</textarea>
+
+
+<button
+class="btn whatsapp"
+type="submit">
+📱 Pesan Sekarang via WhatsApp
+</button>
+
+
+<div class="notice">
+
+Setelah menekan tombol,
+WhatsApp HERRY STORE akan langsung terbuka
+dengan data pesanan yang sudah terisi otomatis.
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+
+<!-- MODAL DETAIL PRODUK -->
+
+<div
+class="modal"
+id="productDetailModal">
+
+<div
+class="modal-box"
+style="max-width:720px">
+
+<div class="modal-head">
+
+<h2 id="detailTitle">
+Detail Produk
+</h2>
+
+<button
+class="close"
+onclick="closeModal('productDetailModal')">
+×
+</button>
+
+</div>
+
+<div id="detailBody"></div>
+
+</div>
+
+</div>
+
+
+<!-- MODAL LOGIN -->
+
+<div
+class="modal"
+id="loginModal">
+
+<div
+class="modal-box"
+style="max-width:420px">
+
+<div class="modal-head">
+
+<h2>🔐 Admin Panel</h2>
+
+<button
+class="close"
+onclick="closeModal('loginModal')">
+×
+</button>
+
+</div>
+
+
+<form
+class="form"
+onsubmit="loginAdmin(event)"
+>
+
+<label>Password Admin</label>
+
+<input
+id="adminPassword"
+type="password"
+required
+placeholder="Masukkan password admin"
+>
+
+<button
+class="btn btn-red"
+type="submit">
+🔓 Masuk
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* =========================
+   KONFIGURASI
+========================= */
+
+const WA_NUMBER="6287841412470";
+
+const DISCORD=
+"https://discord.gg/zUTw4PVfQ";
+
+
+/* =========================
+   PRODUK DEFAULT
+========================= */
+
+const products=[
+
+{
+cat:"gaming",
+icon:"🎮",
+name:"Top Up Roblox — 100 Robux",
+desc:"Robux via username. Proses cepat sesuai ketentuan Roblox.",
+price:"Rp16.500"
+},
+
+{
+cat:"gaming",
+icon:"🎮",
+name:"Top Up Roblox — 200 Robux",
+desc:"Robux via username. Proses cepat sesuai ketentuan Roblox.",
+price:"Rp33.000"
+},
+
+{
+cat:"gaming",
+icon:"🎮",
+name:"Top Up Roblox — 300 Robux",
+desc:"Robux via username. Proses cepat sesuai ketentuan Roblox.",
+price:"Rp49.500"
+},
+
+{
+cat:"gaming",
+icon:"🎮",
+name:"Top Up Roblox — 400 Robux",
+desc:"Robux via username. Proses cepat sesuai ketentuan Roblox.",
+price:"Rp66.000"
+},
+
+{
+cat:"gaming",
+icon:"🎮",
+name:"Top Up Roblox — 500 Robux",
+desc:"Robux via username. Proses cepat sesuai ketentuan Roblox.",
+price:"Rp73.500"
+},
+
+{
+cat:"gaming",
+icon:"🎮",
+name:"Top Up Roblox — 1000 Robux",
+desc:"Robux via username. Proses cepat sesuai ketentuan Roblox.",
+price:"Rp147.000"
+},
+
+{
+cat:"gaming",
+icon:"🎮",
+name:"Top Up Roblox — 1500 Robux",
+desc:"Robux via username. Proses cepat sesuai ketentuan Roblox.",
+price:"Rp220.000"
+},
+
+{
+cat:"gaming",
+icon:"🎮",
+name:"Top Up Roblox — 2000 Robux",
+desc:"Robux via username. Proses cepat sesuai ketentuan Roblox.",
+price:"Rp294.000"
+},
+
+{
+cat:"mapping",
+icon:"🔧",
+name:"Jasa Mapping SA-MP / Open.MP",
+desc:"Interior, exterior, dan open interior sesuai konsep pelanggan.",
+price:"Rp500 / object"
+},
+
+{
+cat:"mapping",
+icon:"📚",
+name:"Kelas Mapping Pemula — Pro",
+desc:"Belajar mapping dari dasar hingga tingkat profesional.",
+price:"Konsultasi"
+},
+
+{
+cat:"mapping",
+icon:"🖥️",
+name:"Rental Server Mapping Private",
+desc:"Server khusus mapping, testing, dan melihat hasil.",
+price:"Konsultasi"
+},
+
+{
+cat:"design",
+icon:"👕",
+name:"Jasa Custom Skin",
+desc:"Pembuatan dan editing skin karakter sesuai request.",
+price:"Konsultasi"
+},
+
+{
+cat:"promo",
+icon:"🎬",
+name:"Review Story Server",
+desc:"Review dan promosi server melalui konten HERRY STORE.",
+price:"Rp25.000"
+},
+
+{
+cat:"promo",
+icon:"👥",
+name:"Review Story Fam",
+desc:"Review dan promosi family/komunitas.",
+price:"Rp25.000"
+},
+
+{
+cat:"promo",
+icon:"🌆",
+name:"Review Kota Full",
+desc:"Review kota roleplay secara lengkap.",
+price:"Rp50.000"
+},
+
+{
+cat:"discord",
+icon:"🤖",
+name:"Discord Bronze Setup",
+desc:"Structure server tanpa emoji, maksimal 15 channel.",
+price:"Rp25.000"
+},
+
+{
+cat:"discord",
+icon:"🤖",
+name:"Discord Silver Setup",
+desc:"Structure dengan emoji, role, welcome/goodbye, 5 bot.",
+price:"Rp50.000"
+},
+
+{
+cat:"discord",
+icon:"💎",
+name:"Discord Gold Setup",
+desc:"Desain structure, embed, bot, rules, permission, giveaway.",
+price:"Rp125.000"
+},
+
+{
+cat:"discord",
+icon:"👑",
+name:"Discord Platinum Setup",
+desc:"Fitur Gold + reaction role, button role, level system dan lainnya.",
+price:"Rp200.000"
+},
+
+{
+cat:"design",
+icon:"🎨",
+name:"Jasa Gambar & Cetak",
+desc:"Pembuatan gambar/desain untuk kebutuhan cetak.",
+price:"Konsultasi"
+},
+
+{
+cat:"design",
+icon:"🖼️",
+name:"Jasa Desain Logo & Sampul",
+desc:"Logo, banner, cover, poster, thumbnail dan lainnya.",
+price:"Konsultasi"
+},
+
+{
+cat:"website",
+icon:"🌐",
+name:"Jasa Pembuatan Website",
+desc:"Website toko, server game, komunitas, portofolio atau bisnis.",
+price:"Konsultasi"
+},
+
+{
+cat:"premium",
+icon:"🤖",
+name:"ChatGPT GO — 1 Bulan",
+desc:"Paket premium sesuai layanan yang tersedia.",
+price:"Rp40.000"
+},
+
+{
+cat:"premium",
+icon:"🤖",
+name:"ChatGPT GO — 2 Bulan",
+desc:"Paket premium sesuai layanan yang tersedia.",
+price:"Rp70.000"
+},
+
+{
+cat:"premium",
+icon:"🤖",
+name:"ChatGPT GO — 3 Bulan",
+desc:"Paket premium sesuai layanan yang tersedia.",
+price:"Rp100.000"
+},
+
+{
+cat:"premium",
+icon:"✨",
+name:"ChatGPT PLUS — 1 Bulan",
+desc:"Paket premium sesuai layanan yang tersedia.",
+price:"Rp60.000"
+},
+
+{
+cat:"premium",
+icon:"✨",
+name:"ChatGPT PLUS — 2 Bulan",
+desc:"Paket premium sesuai layanan yang tersedia.",
+price:"Rp110.000"
+},
+
+{
+cat:"premium",
+icon:"✨",
+name:"ChatGPT PLUS — 3 Bulan",
+desc:"Paket premium sesuai layanan yang tersedia.",
+price:"Rp155.000"
+},
+
+{
+cat:"premium",
+icon:"💼",
+name:"ChatGPT BUSINESS — 1 Bulan",
+desc:"Paket premium sesuai layanan yang tersedia.",
+price:"Rp100.000"
+},
+
+{
+cat:"premium",
+icon:"💼",
+name:"ChatGPT BUSINESS — 2 Bulan",
+desc:"Paket premium sesuai layanan yang tersedia.",
+price:"Rp190.000"
+},
+
+{
+cat:"premium",
+icon:"💼",
+name:"ChatGPT BUSINESS — 3 Bulan",
+desc:"Paket premium sesuai layanan yang tersedia.",
+price:"Rp290.000"
+}
+
+];
+
+
+/* =========================
+   RENDER PRODUK
+========================= */
+
+function renderProducts(cat="all"){
+
+const grid=
+document.getElementById("productGrid");
+
+const custom=
+JSON.parse(
+localStorage.getItem("herry_custom_products")||"[]"
+);
+
+const allProducts=[
+...products,
+...custom
+];
+
+const list=
+cat==="all"
+?allProducts
+:allProducts.filter(x=>x.cat===cat);
+
+const groups=[];
+const seen=new Set();
+
+list.forEach(p=>{
+
+let key=p.cat;
+
+if(p.cat==="gaming")
+key="roblox";
+
+else if(p.cat==="discord")
+key="discord";
+
+else if(p.cat==="premium")
+key="premium";
+
+else if(p.cat==="promo")
+key="promo";
+
+else
+key=p.name;
+
+if(!seen.has(key)){
+
+seen.add(key);
+
+groups.push({
+key,
+p,
+items:list.filter(x=>{
+
+if(key==="roblox")
+return x.cat==="gaming";
+
+if(key==="discord")
+return x.cat==="discord";
+
+if(key==="premium")
+return x.cat==="premium";
+
+if(key==="promo")
+return x.cat==="promo";
+
+return x.name===p.name;
+
+})
+});
+
+}
+
+});
+
+
+grid.innerHTML=
+groups.map(g=>{
+
+const p=g.p;
+
+let title=p.name;
+let desc=p.desc;
+
+if(g.key==="roblox"){
+
+title="Top Up Roblox";
+
+desc=
+"Pilih nominal Robux dan lihat daftar harga setelah membuka detail produk.";
+
+}
+
+if(g.key==="discord"){
+
+title="Build Discord & Setup Bot";
+
+desc=
+"Pilih paket Bronze, Silver, Gold, atau Platinum.";
+
+}
+
+if(g.key==="premium"){
+
+title="Aplikasi Premium";
+
+desc=
+"Pilih layanan dan durasi paket yang tersedia.";
+
+}
+
+if(g.key==="promo"){
+
+title="Review & Promosi";
+
+desc=
+"Pilih layanan review server, fam, atau kota.";
+
+}
+
+return `
+
+<article class="card">
+
+<div class="icon">
+${p.icon}
+</div>
+
+<h3>
+${title}
+</h3>
+
+<p>
+${desc}
+</p>
+
+<button
+class="btn btn-red"
+onclick="openProductDetail('${g.key.replace(/'/g,"\\'")}')">
+
+Lihat Detail & Harga
+
+</button>
+
+</article>
+
+`;
+
+}).join("");
+
+}
+
+
+/* =========================
+   FILTER
+========================= */
+
+function filterProducts(cat,btn){
+
+document
+.querySelectorAll(".filter")
+.forEach(x=>x.classList.remove("active"));
+
+btn.classList.add("active");
+
+renderProducts(cat);
+
+}
+
+
+/* =========================
+   DETAIL PRODUK
+========================= */
+
+function openProductDetail(key){
+
+const custom=
+JSON.parse(
+localStorage.getItem("herry_custom_products")||"[]"
+);
+
+const allProducts=[
+...products,
+...custom
+];
+
+let items;
+
+if(key==="roblox")
+items=allProducts.filter(x=>x.cat==="gaming");
+
+else if(key==="discord")
+items=allProducts.filter(x=>x.cat==="discord");
+
+else if(key==="premium")
+items=allProducts.filter(x=>x.cat==="premium");
+
+else if(key==="promo")
+items=allProducts.filter(x=>x.cat==="promo");
+
+else
+items=allProducts.filter(x=>x.name===key);
+
+if(!items.length)return;
+
+
+let title;
+
+if(key==="roblox")
+title="🎮 Top Up Roblox";
+
+else if(key==="discord")
+title="🤖 Build Discord & Setup Bot";
+
+else if(key==="premium")
+title="💎 Aplikasi Premium";
+
+else if(key==="promo")
+title="📢 Review & Promosi";
+
+else
+title=items[0].name;
+
+
+document.getElementById("detailTitle").textContent=title;
+
+
+document.getElementById("detailBody").innerHTML=
+
+`
+
+<p class="detail-note">
+${items[0].desc}
+</p>
+
+<div class="detail-list">
+
+${items.map(p=>`
+
+<div class="detail-item">
+
+<b>
+${p.name.replace(/^Top Up Roblox — /,"")}
+</b>
+
+<span>
+${p.price}
+</span>
+
+</div>
+
+`).join("")}
+
+</div>
+
+<div class="admin-actions">
+
+<button
+class="btn btn-red"
+onclick="openOrder('${items[0].name.replace(/'/g,"\\'")}');closeModal('productDetailModal')">
+
+🛒 Pesan Sekarang
+
+</button>
+
+<button
+class="btn btn-dark"
+onclick="closeModal('productDetailModal')">
+
+Tutup
+
+</button>
+
+</div>
+
+`;
+
+
+document
+.getElementById("productDetailModal")
+.classList.add("show");
+
+}
+
+
+/* =========================
+   ORDER
+========================= */
+
+function openOrder(product){
+
+document.getElementById("customerProduct").value=
+product;
+
+document
+.getElementById("orderModal")
+.classList.add("show");
+
+}
+
+
+function closeModal(id){
+
+document
+.getElementById(id)
+.classList.remove("show");
+
+}
+
+
+/* =========================
+   KIRIM ORDER KE WHATSAPP
+========================= */
+
+function submitOrder(e){
+
+e.preventDefault();
+
+
+const name=
+document.getElementById("customerName").value.trim();
+
+const phone=
+document.getElementById("customerPhone").value.trim();
+
+const discord=
+document.getElementById("customerDiscord").value.trim();
+
+const product=
+document.getElementById("customerProduct").value.trim();
+
+const detail=
+document.getElementById("customerDetail").value.trim();
+
+const note=
+document.getElementById("customerNote").value.trim();
+
+
+const message=
+
+`🛒 *ORDER HERRY STORE*
+
+━━━━━━━━━━━━━━━━━━
+
+👤 *DATA PEMESAN*
+
+Nama: ${name}
+
+📱 WhatsApp:
+${phone}
+
+🎮 Discord:
+${discord || "-"}
+
+━━━━━━━━━━━━━━━━━━
+
+📦 *PRODUK*
+
+${product}
+
+━━━━━━━━━━━━━━━━━━
+
+📝 *DETAIL / REQUEST*
+
+${detail}
+
+━━━━━━━━━━━━━━━━━━
+
+📌 *CATATAN*
+
+${note || "-"}
+
+━━━━━━━━━━━━━━━━━━
+
+Mohon admin mengecek pesanan saya.
+
+Terima kasih.
+`;
+
+
+const url=
+"https://wa.me/"
++
+WA_NUMBER
++
+"?text="
++
+encodeURIComponent(message);
+
+
+closeModal("orderModal");
+
+
+window.open(url,"_blank");
+
+}
+
+
+/* =========================
+   ADMIN LOGIN
+========================= */
+
+function openAdmin(){
+
+document
+.getElementById("loginModal")
+.classList.add("show");
+
+}
+
+
+function loginAdmin(e){
+
+e.preventDefault();
+
+
+const password=
+document.getElementById("adminPassword").value;
+
+
+/*
+ PASSWORD ADMIN
+*/
+
+if(password==="HERRYADMIN"){
+
+closeModal("loginModal");
+
+document
+.getElementById("admin")
+.classList.add("show");
+
+document
+.getElementById("admin")
+.scrollIntoView({
+behavior:"smooth"
+});
+
+loadAdmin();
+
+document.getElementById("adminPassword").value="";
+
+}
+
+else{
+
+alert("Password admin salah.");
+
+}
+
+}
+
+
+function logoutAdmin(){
+
+document
+.getElementById("admin")
+.classList.remove("show");
+
+location.hash="home";
+
+}
+
+
+/* =========================
+   PENGATURAN TOKO
+========================= */
+
+function previewLogo(e){
+
+const file=e.target.files[0];
+
+const preview=
+document.getElementById("logoPreview");
+
+if(!file){
+
+preview.style.display="none";
+
+return;
+
+}
+
+const reader=
+new FileReader();
+
+reader.onload=()=>{
+
+preview.src=reader.result;
+
+preview.style.display="block";
+
+};
+
+reader.readAsDataURL(file);
+
+}
+
+
+function saveStoreSettings(){
+
+const name=
+document
+.getElementById("storeNameInput")
+.value
+.trim();
+
+
+if(name){
+
+localStorage.setItem(
+"herry_store_name",
+name
+);
+
+}
+
+
+const file=
+document
+.getElementById("logoFile")
+.files[0];
+
+
+if(file){
+
+const reader=
+new FileReader();
+
+reader.onload=()=>{
+
+localStorage.setItem(
+"herry_store_logo",
+reader.result
+);
+
+applyStoreSettings();
+
+alert("Pengaturan toko berhasil disimpan.");
+
+};
+
+reader.readAsDataURL(file);
+
+}
+
+else{
+
+applyStoreSettings();
+
+alert("Nama toko berhasil disimpan.");
+
+}
+
+}
+
+
+function applyStoreSettings(){
+
+const name=
+localStorage.getItem("herry_store_name")
+||
+"HERRY STORE";
+
+
+const logo=
+localStorage.getItem("herry_store_logo");
+
+
+document
+.getElementById("storeNameInput")
+.value=name;
+
+
+if(logo){
+
+document
+.getElementById("logoImage")
+.src=logo;
+
+document
+.getElementById("heroLogo")
+.src=logo;
+
+}
+
+
+const parts=
+name.split(" ");
+
+if(parts.length>=2){
+
+document
+.getElementById("heroName")
+.textContent=
+parts.slice(0,-1).join(" ");
+
+}
+
+else{
+
+document
+.getElementById("heroName")
+.textContent=name;
+
+}
+
+}
+
+
+/* =========================
+   PROMO
+========================= */
+
+function savePromo(){
+
+const value=
+document
+.getElementById("adminPromo")
+.value
+.trim();
+
+localStorage.setItem(
+"herry_promo",
+value
+);
+
+document
+.getElementById("promoText")
+.textContent=value;
+
+alert("Promo berhasil disimpan.");
+
+}
+
+
+/* =========================
+   KARYA
+========================= */
+
+function previewWorkImage(e){
+
+const file=e.target.files[0];
+
+const preview=
+document.getElementById("workPreview");
+
+if(!file){
+
+preview.style.display="none";
+
+return;
+
+}
+
+const reader=
+new FileReader();
+
+reader.onload=()=>{
+
+preview.src=reader.result;
+
+preview.style.display="block";
+
+};
+
+reader.readAsDataURL(file);
+
+}
+
+
+function addWork(){
+
+const name=
+document.getElementById("workName")
+.value
+.trim();
+
+const desc=
+document.getElementById("workDesc")
+.value
+.trim();
+
+const file=
+document.getElementById("workFile")
+.files[0];
+
+
+if(!name||!file){
+
+alert(
+"Isi nama karya dan pilih gambar."
+);
+
+return;
+
+}
+
+
+const reader=
+new FileReader();
+
+
+reader.onload=()=>{
+
+const works=
+JSON.parse(
+localStorage.getItem("herry_works")||"[]"
+);
+
+
+works.unshift({
+
+id:Date.now(),
+
+name:name,
+
+image:reader.result,
+
+desc:desc
+
+});
+
+
+try{
+
+localStorage.setItem(
+"herry_works",
+JSON.stringify(works)
+);
+
+}
+
+catch(err){
+
+alert(
+"Penyimpanan browser penuh. Gunakan gambar yang lebih kecil."
+);
+
+return;
+
+}
+
+
+document.getElementById("workName").value="";
+document.getElementById("workDesc").value="";
+document.getElementById("workFile").value="";
+
+document.getElementById("workPreview").style.display="none";
+
+renderWorks();
+
+loadAdmin();
+
+alert("Karya berhasil ditambahkan.");
+
+};
+
+
+reader.readAsDataURL(file);
+
+}
+
+
+function deleteWork(id){
+
+let works=
+JSON.parse(
+localStorage.getItem("herry_works")||"[]"
+);
+
+works=
+works.filter(x=>x.id!==id);
+
+localStorage.setItem(
+"herry_works",
+JSON.stringify(works)
+);
+
+renderWorks();
+
+loadAdmin();
+
+}
+
+
+/* =========================
+   RENDER KARYA
+========================= */
+
+function renderWorks(){
+
+const works=
+JSON.parse(
+localStorage.getItem("herry_works")||"[]"
+);
+
+
+document
+.getElementById("workGrid")
+.innerHTML=
+
+works.length
+
+?
+
+works.map(w=>`
+
+<article class="work">
+
+<img
+src="${w.image}"
+alt="${w.name}"
+>
+
+<div>
+
+<h3>
+${w.name}
+</h3>
+
+<p>
+${w.desc||""}
+</p>
+
+</div>
+
+</article>
+
+`).join("")
+
+:
+
+`
+
+<div
+class="notice"
+style="grid-column:1/-1">
+
+Belum ada hasil karya.
+
+</div>
+
+`;
+
+}
+
+
+/* =========================
+   PRODUK ADMIN
+========================= */
+
+function addProduct(){
+
+const name=
+document
+.getElementById("newProductName")
+.value
+.trim();
+
+const cat=
+document
+.getElementById("newProductCat")
+.value;
+
+const price=
+document
+.getElementById("newProductPrice")
+.value
+.trim();
+
+const desc=
+document
+.getElementById("newProductDesc")
+.value
+.trim();
+
+
+if(!name||!price){
+
+alert(
+"Isi nama produk dan harga."
+);
+
+return;
+
+}
+
+
+const custom=
+JSON.parse(
+localStorage.getItem("herry_custom_products")||"[]"
+);
+
+
+custom.push({
+
+id:Date.now(),
+
+cat:cat,
+
+icon:
+
+cat==="gaming"?"🎮":
+
+cat==="mapping"?"🔧":
+
+cat==="discord"?"🤖":
+
+cat==="website"?"🌐":
+
+cat==="premium"?"💎":
+
+cat==="promo"?"📢":"🎨",
+
+name:name,
+
+desc:
+desc||"Produk HERRY STORE.",
+
+price:price
+
+});
+
+
+localStorage.setItem(
+"herry_custom_products",
+JSON.stringify(custom)
+);
+
+
+document.getElementById("newProductName").value="";
+document.getElementById("newProductPrice").value="";
+document.getElementById("newProductDesc").value="";
+
+
+renderProducts();
+
+loadAdmin();
+
+alert("Produk berhasil ditambahkan.");
+
+}
+
+
+function deleteProduct(id){
+
+let custom=
+JSON.parse(
+localStorage.getItem("herry_custom_products")||"[]"
+);
+
+custom=
+custom.filter(x=>x.id!==id);
+
+localStorage.setItem(
+"herry_custom_products",
+JSON.stringify(custom)
+);
+
+renderProducts();
+
+loadAdmin();
+
+}
+
+
+/* =========================
+   ADMIN DATA
+========================= */
+
+function loadAdmin(){
+
+document
+.getElementById("storeNameInput")
+.value=
+localStorage.getItem("herry_store_name")
+||
+"HERRY STORE";
+
+
+document
+.getElementById("adminPromo")
+.value=
+localStorage.getItem("herry_promo")
+||
+"🔥 Promo Jasa Mapping • 💎 Harga Spesial Minggu Ini • 🎨 Diskon Desain Logo • 🚀 Paket Website Murah";
+
+
+const custom=
+JSON.parse(
+localStorage.getItem("herry_custom_products")||"[]"
+);
+
+
+document
+.getElementById("adminProductList")
+.innerHTML=
+
+custom.length
+
+?
+
+custom.map(p=>`
+
+<div class="list-item">
+
+<span>
+
+<b>
+${p.icon} ${p.name}
+</b>
+
+<small>
+${p.price} • ${p.desc}
+</small>
+
+</span>
+
+<button
+class="btn btn-dark"
+onclick="deleteProduct(${p.id})">
+
+Hapus
+
+</button>
+
+</div>
+
+`).join("")
+
+:
+
+"<div class='notice'>Belum ada produk tambahan.</div>";
+
+
+const works=
+JSON.parse(
+localStorage.getItem("herry_works")||"[]"
+);
+
+
+document
+.getElementById("adminWorkList")
+.innerHTML=
+
+works.length
+
+?
+
+works.map(w=>`
+
+<div class="list-item">
+
+<span>
+
+<b>
+${w.name}
+</b>
+
+<small>
+${w.desc||""}
+</small>
+
+</span>
+
+<button
+class="btn btn-dark"
+onclick="deleteWork(${w.id})">
+
+Hapus
+
+</button>
+
+</div>
+
+`).join("")
+
+:
+
+"<div class='notice'>Belum ada karya.</div>";
+
+}
+
+
+/* =========================
+   MOBILE NAV
+========================= */
+
+function toggleNav(){
+
+const n=
+document.querySelector("nav");
+
+n.style.display=
+n.style.display==="flex"
+?"none"
+:"flex";
+
+n.style.position="absolute";
+n.style.top="64px";
+n.style.right="4%";
+n.style.background="#111";
+n.style.padding="15px";
+n.style.flexDirection="column";
+n.style.border="1px solid #333";
+n.style.borderRadius="12px";
+
+}
+
+
+/* =========================
+   START
+========================= */
+
+window.addEventListener(
+"load",
+()=>{
+
+renderProducts();
+
+renderWorks();
+
+applyStoreSettings();
+
+
+const promo=
+localStorage.getItem("herry_promo");
+
+if(promo){
+
+document
+.getElementById("promoText")
+.textContent=promo;
+
+}
+
+}
+);
+
+</script>
+
+</body>
+</html>
