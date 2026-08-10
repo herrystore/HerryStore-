@@ -704,5 +704,75 @@ function closeProduct() {
 
 </script>
 
+
+<script>
+(function(){
+  const KEY="hs_site_admin_v1";
+  let d=null;
+  try{ d=JSON.parse(localStorage.getItem(KEY)||"null"); }catch(e){}
+  if(!d) return;
+
+  const s=d.settings||{};
+  const wa=s.whatsapp ? "https://wa.me/"+String(s.whatsapp).replace(/\D/g,"") : "";
+  const dc=s.discord||"";
+
+  document.title=(s.storeName||"HERRY STORE")+" | Digital Store";
+  document.querySelectorAll(".brand").forEach(el=>{
+    const name=s.storeName||"HERRY STORE";
+    const parts=name.split(/ (.+)/);
+    el.textContent=name;
+    if(parts.length>1){el.innerHTML=parts[0]+'<span>'+parts[1]+'</span>';}
+  });
+
+  const hero=document.querySelector(".hero h1");
+  if(hero){
+    const name=s.storeName||"HERRY STORE";
+    const parts=name.split(/ (.+)/);
+    hero.textContent=name;
+    if(parts.length>1) hero.innerHTML=parts[0]+'<span>'+parts[1]+'</span>';
+  }
+
+  const heroP=document.querySelector(".hero p");
+  if(heroP && s.slogan) heroP.textContent=s.slogan;
+
+  document.querySelectorAll('a[href*="wa.me/"]').forEach(a=>{
+    if(wa){
+      const old=a.href;
+      const text=old.includes("?text=")?old.substring(old.indexOf("?text=")):"";
+      a.href=wa+text;
+    }
+  });
+  document.querySelectorAll('a[href*="discord.gg/"]').forEach(a=>{if(dc)a.href=dc;});
+
+  const grid=document.querySelector("#layanan .grid");
+  if(!grid || !Array.isArray(d.products)) return;
+
+  grid.innerHTML="";
+  d.products.filter(p=>p.active!==false).forEach(p=>{
+    const article=document.createElement("article");
+    article.className="card product-card";
+    article.setAttribute("data-hs-id",p.id);
+    article.innerHTML=
+      '<div class="icon">'+escapeHtml(p.icon||"🛍️")+'</div>'+
+      '<h3>'+escapeHtml(p.name||"Layanan")+'</h3>'+
+      '<p>'+escapeHtml(p.description||"")+'</p>'+
+      '<span class="price-tag">'+escapeHtml(p.price||"Konsultasi Admin")+'</span>'+
+      '<span class="more">Lihat Detail →</span>';
+    article.addEventListener("click",function(){
+      const box=document.getElementById("productDetails");
+      const content=document.getElementById("detailContent");
+      content.innerHTML=p.detailHtml||"<h3>Detail produk</h3><p>Silakan hubungi admin.</p>";
+      box.classList.add("show");
+      box.scrollIntoView({behavior:"smooth",block:"start"});
+    });
+    grid.appendChild(article);
+  });
+
+  function escapeHtml(v){
+    return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
+  }
+})();
+</script>
+
 </body>
 </html>
