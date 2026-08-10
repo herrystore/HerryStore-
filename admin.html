@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HERRY STORE — Admin Panel</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#070708;color:#eee;font:14px Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.login{min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at center,#241014,#070708 45%)}
+.login-box{width:min(420px,92%);padding:32px;background:#101012;border:1px solid #29292e;border-radius:18px;box-shadow:0 25px 70px #000}
+.logo{font-weight:900;font-size:24px}.logo span,.red{color:#e50914}
+label{display:block;color:#aaa;margin:15px 0 6px}input,select,textarea{width:100%;padding:12px;background:#09090b;border:1px solid #303036;color:#fff;border-radius:9px}
+.btn{border:0;border-radius:9px;padding:11px 15px;background:#e50914;color:#fff;font-weight:700}.btn.gray{background:#222228}.btn.danger{background:#8d1018}
+.login .btn{width:100%;margin-top:18px}.error{color:#ff6972;margin-top:12px}
+.app{display:none;min-height:100vh}.sidebar{position:fixed;left:0;top:0;bottom:0;width:240px;background:#0d0d0f;border-right:1px solid #202024;padding:24px 15px}
+.navbtn{display:block;width:100%;text-align:left;background:transparent;border:0;color:#aaa;padding:12px;border-radius:9px;margin:5px 0}.navbtn:hover,.navbtn.active{background:#1a1a1e;color:#fff}.main{margin-left:240px;padding:28px;max-width:1500px}
+.top{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:24px}.top h1{margin:0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.stat{background:#101012;border:1px solid #242428;border-radius:14px;padding:20px}.stat b{font-size:28px}.muted{color:#92939b}
+.panel{display:none}.panel.active{display:block}.box{background:#101012;border:1px solid #242428;border-radius:14px;padding:20px;margin-bottom:18px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px;border-bottom:1px solid #252529}th{color:#ff6870}
+.row{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:20;place-items:center}.modal.show{display:grid}.modal-box{width:min(600px,94%);background:#111114;border:1px solid #333;border-radius:15px;padding:25px;max-height:90vh;overflow:auto}
+.mobile-menu{display:none}
+@media(max-width:900px){.sidebar{width:190px}.main{margin-left:190px}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.sidebar{display:none}.main{margin-left:0;padding:18px}.grid,.row{grid-template-columns:1fr}.mobile-menu{display:block}.sidebar.open{display:block;z-index:10;width:240px}}
+</style>
+</head>
+<body>
+
+<div id="login" class="login">
+ <div class="login-box">
+  <div class="logo">HERRY<span>STORE</span> ADMIN</div>
+  <p class="muted">Masuk untuk mengelola website.</p>
+  <label>Username</label><input id="username" value="Herry">
+  <label>Password</label><input id="password" type="password" placeholder="Password">
+  <button class="btn" onclick="login()">LOGIN</button>
+  <div id="loginError" class="error"></div>
+  <p class="muted" style="margin-top:18px">Login: Herry / herrystore</p>
+ </div>
+</div>
+
+<div id="app" class="app">
+<aside id="sidebar" class="sidebar">
+ <div class="logo">HERRY<span>STORE</span></div>
+ <p class="muted">ADMIN PANEL</p>
+ <button class="navbtn active" onclick="showPanel('dashboard',this)">📊 Dashboard</button>
+ <button class="navbtn" onclick="showPanel('products',this)">🛍️ Produk & Layanan</button>
+ <button class="navbtn" onclick="showPanel('orders',this)">📦 Pesanan</button>
+ <button class="navbtn" onclick="showPanel('settings',this)">⚙️ Website</button>
+ <button class="navbtn" onclick="showPanel('activity',this)">📝 Activity Log</button>
+ <button class="navbtn" onclick="logout()">🚪 Logout</button>
+</aside>
+
+<main class="main">
+ <div class="top"><div><button class="btn gray mobile-menu" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button> <h1 style="display:inline">Admin Panel</h1></div><span id="who" class="muted"></span></div>
+
+ <section id="dashboard" class="panel active">
+  <div class="grid">
+   <div class="stat"><div class="muted">Produk</div><b id="sProducts">0</b></div>
+   <div class="stat"><div class="muted">Produk Aktif</div><b id="sActive">0</b></div>
+   <div class="stat"><div class="muted">Pesanan</div><b id="sOrders">0</b></div>
+   <div class="stat"><div class="muted">Pending</div><b id="sPending">0</b></div>
+  </div>
+  <div class="box" style="margin-top:18px"><h2>Selamat datang di HERRY STORE Admin</h2><p class="muted">Kelola produk, price list, pesanan, kontak, dan pengaturan website dari satu tempat.</p></div>
+ </section>
+
+ <section id="products" class="panel">
+  <div class="box"><div class="top"><h2>Produk & Layanan</h2><button class="btn" onclick="openProduct()">+ Tambah Produk</button></div>
+   <table><thead><tr><th>Nama</th><th>Kategori</th><th>Harga</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="productRows"></tbody></table>
+  </div>
+ </section>
+
+ <section id="orders" class="panel">
+  <div class="box"><div class="top"><h2>Pesanan</h2><button class="btn" onclick="openOrder()">+ Tambah Pesanan</button></div>
+   <table><thead><tr><th>ID</th><th>Pelanggan</th><th>Produk</th><th>Total</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="orderRows"></tbody></table>
+  </div>
+ </section>
+
+ <section id="settings" class="panel">
+  <div class="box"><h2>Pengaturan Website</h2>
+   <div class="row">
+    <div><label>Nama Store</label><input id="setName"></div>
+    <div><label>Slogan</label><input id="setSlogan"></div>
+    <div><label>WhatsApp</label><input id="setWhatsapp"></div>
+    <div><label>Discord</label><input id="setDiscord"></div>
+   </div>
+   <button class="btn" style="margin-top:18px" onclick="saveSettings()">Simpan Pengaturan</button>
+  </div>
+ </section>
+
+ <section id="activity" class="panel">
+  <div class="box"><h2>Activity Log</h2><table><thead><tr><th>Waktu</th><th>Admin</th><th>Aktivitas</th></tr></thead><tbody id="activityRows"></tbody></table></div>
+ </section>
+</main>
+</div>
+
+<div id="modal" class="modal"><div class="modal-box">
+ <div class="top"><h2 id="modalTitle">Produk</h2><button class="btn gray" onclick="closeModal()">×</button></div>
+ <input type="hidden" id="editId">
+ <label>Nama Produk</label><input id="pName">
+ <label>Kategori</label><input id="pCategory">
+ <label>Harga</label><input id="pPrice">
+ <label>Deskripsi</label><textarea id="pDescription" rows="5"></textarea>
+ <label>Status</label><select id="pActive"><option value="true">Aktif</option><option value="false">Nonaktif</option></select>
+ <div class="actions" style="margin-top:18px"><button class="btn" onclick="saveProduct()">Simpan</button><button class="btn gray" onclick="closeModal()">Batal</button></div>
+</div></div>
+
+<script>
+let TOKEN=localStorage.getItem("hs_admin_token")||"";
+let DB={};
+
+async function api(url,opt={}){
+ opt.headers={...(opt.headers||{}),Authorization:"Bearer "+TOKEN,"Content-Type":"application/json"};
+ const r=await fetch(url,opt); const d=await r.json();
+ if(!r.ok) throw new Error(d.error||"Terjadi kesalahan");
+ return d;
+}
+async function login(){
+ try{
+  const r=await fetch("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:username.value,password:password.value})});
+  const d=await r.json(); if(!r.ok) throw new Error(d.error);
+  TOKEN=d.token; localStorage.setItem("hs_admin_token",TOKEN);
+  document.getElementById("login").style.display="none"; document.getElementById("app").style.display="block";
+  who.textContent=d.admin.username+" • "+d.admin.role; await loadAll();
+ }catch(e){loginError.textContent=e.message}
+}
+async function loadAll(){
+ try{
+  DB=await api("/api/data"); const s=await api("/api/dashboard");
+  sProducts.textContent=s.products;sActive.textContent=s.activeProducts;sOrders.textContent=s.orders;sPending.textContent=s.pending;
+  renderProducts();renderOrders();renderSettings();renderActivity();
+ }catch(e){logout()}
+}
+function showPanel(id,el){
+ document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".navbtn").forEach(x=>x.classList.remove("active"));
+ if(el)el.classList.add("active");
+}
+function renderProducts(){
+ productRows.innerHTML=DB.products.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.category)}</td><td>${esc(p.price)}</td><td>${p.active?"🟢 Aktif":"🔴 Nonaktif"}</td><td><button class="btn gray" onclick='editProduct(${JSON.stringify(p)})'>Edit</button> <button class="btn danger" onclick="deleteProduct('${p.id}')">Hapus</button></td></tr>`).join("");
+}
+function renderOrders(){
+ orderRows.innerHTML=DB.orders.map(o=>`<tr><td>${esc(o.id)}</td><td>${esc(o.customer)}</td><td>${esc(o.product)}</td><td>${esc(o.total)}</td><td><select onchange="statusOrder('${o.id}',this.value)">${["Pending","Dikonfirmasi","Diproses","Revisi","Selesai","Dibatalkan"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}</select></td><td><button class="btn danger" onclick="deleteOrder('${o.id}')">Hapus</button></td></tr>`).join("")||'<tr><td colspan="6" class="muted">Belum ada pesanan.</td></tr>';
+}
+function renderSettings(){
+ setName.value=DB.settings.storeName||"";setSlogan.value=DB.settings.slogan||"";setWhatsapp.value=DB.settings.whatsapp||"";setDiscord.value=DB.settings.discord||"";
+}
+function renderActivity(){
+ activityRows.innerHTML=DB.activity.map(a=>`<tr><td>${new Date(a.time).toLocaleString("id-ID")}</td><td>${esc(a.admin)}</td><td>${esc(a.action)}</td></tr>`).join("")||'<tr><td colspan="3">Belum ada aktivitas.</td></tr>';
+}
+function openProduct(p){
+ editId.value=p?.id||"";pName.value=p?.name||"";pCategory.value=p?.category||"";pPrice.value=p?.price||"";pDescription.value=p?.description||"";pActive.value=String(p?.active!==false);
+ modalTitle.textContent=p?"Edit Produk":"Tambah Produk";modal.classList.add("show");
+}
+function editProduct(p){openProduct(p)}
+async function saveProduct(){
+ const body={name:pName.value,category:pCategory.value,price:pPrice.value,description:pDescription.value,active:pActive.value==="true"};
+ if(editId.value) await api("/api/products/"+editId.value,{method:"PUT",body:JSON.stringify(body)});
+ else await api("/api/products",{method:"POST",body:JSON.stringify(body)});
+ closeModal();await loadAll();
+}
+async function deleteProduct(id){if(confirm("Hapus produk ini?")){await api("/api/products/"+id,{method:"DELETE"});await loadAll()}}
+function closeModal(){modal.classList.remove("show")}
+async function saveSettings(){
+ await api("/api/settings",{method:"PUT",body:JSON.stringify({storeName:setName.value,slogan:setSlogan.value,whatsapp:setWhatsapp.value,discord:setDiscord.value})});
+ alert("Pengaturan tersimpan");await loadAll();
+}
+function openOrder(){alert("Fitur tambah pesanan dapat digunakan untuk memasukkan order manual dari pelanggan.")}
+async function statusOrder(id,status){await api("/api/orders/"+id,{method:"PUT",body:JSON.stringify({status})});await loadAll()}
+async function deleteOrder(id){if(confirm("Hapus pesanan?")){await api("/api/orders/"+id,{method:"DELETE"});await loadAll()}}
+function logout(){localStorage.removeItem("hs_admin_token");location.reload()}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
+
+if(TOKEN){document.getElementById("login").style.display="none";document.getElementById("app").style.display="block";loadAll()}
+</script>
+</body></html>
