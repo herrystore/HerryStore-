@@ -704,5 +704,232 @@ function closeProduct() {
 
 </script>
 
+
+<script>
+(function(){
+  const KEY="hs_site_admin_v1";
+  let d=null;
+  try{ d=JSON.parse(localStorage.getItem(KEY)||"null"); }catch(e){}
+  if(!d) return;
+
+  const s=d.settings||{};
+  const wa=s.whatsapp ? "https://wa.me/"+String(s.whatsapp).replace(/\D/g,"") : "";
+  const dc=s.discord||"";
+
+  document.title=(s.storeName||"HERRY STORE")+" | Digital Store";
+  document.querySelectorAll(".brand").forEach(el=>{
+    const name=s.storeName||"HERRY STORE";
+    const parts=name.split(/ (.+)/);
+    el.textContent=name;
+    if(parts.length>1){el.innerHTML=parts[0]+'<span>'+parts[1]+'</span>';}
+  });
+
+  const hero=document.querySelector(".hero h1");
+  if(hero){
+    const name=s.storeName||"HERRY STORE";
+    const parts=name.split(/ (.+)/);
+    hero.textContent=name;
+    if(parts.length>1) hero.innerHTML=parts[0]+'<span>'+parts[1]+'</span>';
+  }
+
+  const heroP=document.querySelector(".hero p");
+  if(heroP && s.slogan) heroP.textContent=s.slogan;
+
+  document.querySelectorAll('a[href*="wa.me/"]').forEach(a=>{
+    if(wa){
+      const old=a.href;
+      const text=old.includes("?text=")?old.substring(old.indexOf("?text=")):"";
+      a.href=wa+text;
+    }
+  });
+  document.querySelectorAll('a[href*="discord.gg/"]').forEach(a=>{if(dc)a.href=dc;});
+
+  const grid=document.querySelector("#layanan .grid");
+  if(!grid || !Array.isArray(d.products)) return;
+
+  grid.innerHTML="";
+  d.products.filter(p=>p.active!==false).forEach(p=>{
+    const article=document.createElement("article");
+    article.className="card product-card";
+    article.setAttribute("data-hs-id",p.id);
+    article.innerHTML=
+      '<div class="icon">'+escapeHtml(p.icon||"🛍️")+'</div>'+
+      '<h3>'+escapeHtml(p.name||"Layanan")+'</h3>'+
+      '<p>'+escapeHtml(p.description||"")+'</p>'+
+      '<span class="price-tag">'+escapeHtml(p.price||"Konsultasi Admin")+'</span>'+
+      '<span class="more">Lihat Detail →</span>';
+    article.addEventListener("click",function(){
+      const box=document.getElementById("productDetails");
+      const content=document.getElementById("detailContent");
+      content.innerHTML=p.detailHtml||"<h3>Detail produk</h3><p>Silakan hubungi admin.</p>";
+      box.classList.add("show");
+      box.scrollIntoView({behavior:"smooth",block:"start"});
+    });
+    grid.appendChild(article);
+  });
+
+  function escapeHtml(v){
+    return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
+  }
+})();
+</script>
+
+
+<style>
+#hsAdminOpen{position:fixed;right:16px;bottom:16px;z-index:9998;border:1px solid #333;background:#111;color:#fff;border-radius:12px;padding:11px 15px;font-weight:700}
+#hsAdminOverlay{position:fixed;inset:0;background:#000b;z-index:9999;display:none;overflow:auto;font-family:Arial,sans-serif}
+#hsAdminOverlay.show{display:block}
+#hsAdminLogin,#hsAdminPanel{width:min(1050px,calc(100% - 24px));margin:25px auto;background:#101012;border:1px solid #29292e;border-radius:20px;color:#fff;box-shadow:0 25px 80px #000}
+.hsBox{padding:20px}.hsLogo{font-size:24px;font-weight:900}.hsLogo span{color:#e50914}
+.hsInput,.hsSelect,.hsTextarea{width:100%;box-sizing:border-box;background:#08080a;color:#fff;border:1px solid #333;border-radius:10px;padding:12px}
+.hsTextarea{min-height:110px;resize:vertical}.hsLabel{display:block;color:#aaa;margin:12px 0 6px}
+.hsBtn{border:0;border-radius:10px;background:#e50914;color:#fff;padding:10px 14px;font-weight:800;cursor:pointer}.hsBtn.gray{background:#242429}.hsBtn.danger{background:#8d1018}.hsBtn.small{font-size:12px;padding:7px 9px}
+.hsTop{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid #29292e}
+.hsNav{display:flex;gap:8px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid #29292e}
+.hsNav button{background:#18181b;color:#aaa;border:1px solid #29292e;border-radius:9px;padding:9px 12px}.hsNav button.active{background:#e50914;color:#fff}
+.hsSection{display:none}.hsSection.active{display:block}.hsGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.hsStat{background:#18181b;border:1px solid #29292e;border-radius:12px;padding:14px}.hsStat b{display:block;font-size:25px;margin-top:5px}
+.hsRow{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.hsActions{display:flex;gap:7px;flex-wrap:wrap}
+.hsTable{width:100%;border-collapse:collapse;margin-top:15px}.hsTable th,.hsTable td{text-align:left;padding:10px;border-bottom:1px solid #29292e;vertical-align:top}.hsTable th{color:#ff6972}
+.hsModal{position:fixed;inset:0;background:#000b;z-index:10000;display:none;place-items:center;padding:12px}.hsModal.show{display:grid}
+.hsModalCard{width:min(700px,100%);max-height:94vh;overflow:auto;background:#111114;border:1px solid #333;border-radius:18px}.hsMsg{color:#ff6972;margin-top:10px}
+@media(max-width:700px){.hsGrid,.hsRow{grid-template-columns:1fr 1fr}.hsTable{font-size:12px}}
+@media(max-width:450px){.hsGrid,.hsRow{grid-template-columns:1fr}}
+</style>
+
+<button id="hsAdminOpen" type="button">⚙️ Admin</button>
+
+<div id="hsAdminOverlay">
+  <div id="hsAdminLogin">
+    <div class="hsBox">
+      <div class="hsLogo">HERRY<span>STORE</span> ADMIN</div>
+      <p style="color:#aaa">Admin berada langsung di index.html.</p>
+      <label class="hsLabel">Username</label><input id="hsUser" class="hsInput" value="Herry">
+      <label class="hsLabel">Password</label><input id="hsPass" class="hsInput" type="password">
+      <button id="hsLoginBtn" class="hsBtn" style="width:100%;margin-top:16px">LOGIN</button>
+      <div id="hsLoginMsg" class="hsMsg"></div>
+      <button id="hsCloseLogin" class="hsBtn gray" style="width:100%;margin-top:10px">Tutup</button>
+    </div>
+  </div>
+
+  <div id="hsAdminPanel" style="display:none">
+    <div class="hsTop hsBox">
+      <div><div class="hsLogo">HERRY<span>STORE</span> ADMIN</div><small style="color:#777">Admin: Herry</small></div>
+      <div class="hsActions"><button id="hsLogout" class="hsBtn gray">Logout</button><button id="hsClosePanel" class="hsBtn gray">✕</button></div>
+    </div>
+    <div class="hsNav">
+      <button class="active" data-tab="dash">📊 Dashboard</button>
+      <button data-tab="prod">📦 Produk</button>
+      <button data-tab="site">🌐 Website</button>
+      <button data-tab="backup">💾 Backup</button>
+    </div>
+    <div class="hsBox">
+      <section id="hs-dash" class="hsSection active">
+        <div class="hsGrid">
+          <div class="hsStat">Total Produk<b id="hsCount">0</b></div>
+          <div class="hsStat">Aktif<b id="hsActive">0</b></div>
+          <div class="hsStat">Nonaktif<b id="hsOff">0</b></div>
+          <div class="hsStat">Update<b id="hsUpdated" style="font-size:12px">-</b></div>
+        </div>
+        <p style="color:#aaa">Semua pengaturan berada di halaman index ini. Tidak ada admin.html terpisah.</p>
+      </section>
+      <section id="hs-prod" class="hsSection">
+        <div class="hsActions" style="justify-content:space-between"><h2 style="margin:0">Produk & Layanan</h2><button id="hsAdd" class="hsBtn">＋ Tambah Produk</button></div>
+        <div style="overflow:auto"><table class="hsTable"><thead><tr><th>Produk</th><th>Kategori</th><th>Harga</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="hsRows"></tbody></table></div>
+      </section>
+      <section id="hs-site" class="hsSection">
+        <h2>Pengaturan Website</h2>
+        <div class="hsRow">
+          <div><label class="hsLabel">Nama Store</label><input id="hsStore" class="hsInput"></div>
+          <div><label class="hsLabel">Slogan</label><input id="hsSlogan" class="hsInput"></div>
+          <div><label class="hsLabel">WhatsApp</label><input id="hsWA" class="hsInput"></div>
+          <div><label class="hsLabel">Discord</label><input id="hsDiscord" class="hsInput"></div>
+        </div>
+        <button id="hsSaveSite" class="hsBtn" style="margin-top:15px">Simpan</button>
+      </section>
+      <section id="hs-backup" class="hsSection">
+        <h2>Backup</h2>
+        <div class="hsActions">
+          <button id="hsExport" class="hsBtn">⬇ Export JSON</button>
+          <label class="hsBtn gray">⬆ Import JSON<input id="hsImport" type="file" accept=".json" style="display:none"></label>
+          <button id="hsReset" class="hsBtn danger">Reset</button>
+        </div>
+        <p style="color:#aaa">Data disimpan di browser menggunakan localStorage.</p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div id="hsEditModal" class="hsModal">
+ <div class="hsModalCard">
+  <div class="hsTop hsBox"><h2 id="hsModalTitle" style="margin:0">Produk</h2><button id="hsModalClose" class="hsBtn gray">✕</button></div>
+  <div class="hsBox">
+   <input type="hidden" id="hsId">
+   <div class="hsRow">
+    <div><label class="hsLabel">Icon</label><input id="hsIcon" class="hsInput"></div>
+    <div><label class="hsLabel">Nama</label><input id="hsName" class="hsInput"></div>
+    <div><label class="hsLabel">Kategori</label><input id="hsCategory" class="hsInput"></div>
+    <div><label class="hsLabel">Harga</label><input id="hsPrice" class="hsInput"></div>
+   </div>
+   <label class="hsLabel">Deskripsi</label><textarea id="hsDesc" class="hsTextarea"></textarea>
+   <label class="hsLabel">Detail / Price List</label><textarea id="hsDetail" class="hsTextarea" style="min-height:210px"></textarea>
+   <label class="hsLabel">Status</label><select id="hsStatus" class="hsSelect"><option value="true">🟢 Aktif</option><option value="false">🔴 Nonaktif</option></select>
+   <div class="hsActions" style="margin-top:15px"><button id="hsSaveProduct" class="hsBtn">Simpan</button><button id="hsCancelProduct" class="hsBtn gray">Batal</button></div>
+  </div>
+ </div>
+</div>
+
+<script>
+(function(){
+const AUTH_USER="Herry",AUTH_PASS="herrystore",KEY="HERRY_STORE_SINGLE_INDEX_V2";
+const defaults={settings:{storeName:"HERRY STORE",slogan:"Solusi Digital untuk Server, Gaming & Kreativitasmu.",whatsapp:"6285956566849",discord:"https://discord.gg/zUTw4PVfQ"},products:[
+{id:"mapping",icon:"🔧",name:"Jasa Mapping SA-MP / Open.MP",category:"Mapping",price:"Rp500 / Object",description:"Jasa mapping profesional untuk kebutuhan server.",detailHtml:"<h3>PRICE LIST MAPPING</h3><p>Interior Mapping<br>Exterior Mapping<br>Exterior Open Interior</p><p><b>1 Object = Rp500</b></p><p>Minimal pemesanan 5 object dan 1x revisi ringan.</p>",active:true},
+{id:"skin",icon:"👕",name:"Jasa Custom Skin",category:"Design",price:"Konsultasi Admin",description:"Custom skin sesuai request untuk SA:MP Roleplay.",detailHtml:"<h3>REQUEST CUSTOM SKIN</h3><p>Skin dibuat sesuai request, rapi dan detail, support revisi ringan.</p>",active:true},
+{id:"discord",icon:"🤖",name:"Build Discord & Setup Bot",category:"Discord",price:"Mulai Rp25.000",description:"Pembuatan struktur server, role, bot dan fitur Discord.",detailHtml:"<h3>PAKET SETUP DISCORD</h3><p>Bronze Rp25.000 • Silver Rp50.000 • Gold Rp125.000 • Platinum Rp200.000.</p>",active:true},
+{id:"review",icon:"🎬",name:"HERRY STORE Review",category:"Review",price:"Mulai Rp25.000",description:"Review story server, story fam dan kota roleplay.",detailHtml:"<h3>PRICE LIST REVIEW</h3><p>Story Server Rp25.000<br>Story Fam Rp25.000<br>Kota Full Rp50.000</p>",active:true},
+{id:"gambar",icon:"🎨",name:"Jasa Gambar",category:"Design",price:"A5 Rp50.000 • A3 Rp80.000",description:"Jasa menggambar sesuai kebutuhan.",detailHtml:"<h3>PRICE LIST GAMBAR</h3><p>A5 = Rp50.000<br>A3 = Rp80.000</p>",active:true},
+{id:"website",icon:"🌐",name:"Jasa Membuat Website",category:"Website",price:"Konsultasi Admin",description:"Pembuatan website sesuai kebutuhan.",detailHtml:"<h3>JASA WEBSITE</h3><p>Koordinasi dengan admin melalui Discord atau WhatsApp.</p>",active:true},
+{id:"premium",icon:"📱",name:"Aplikasi Premium",category:"Digital",price:"Mulai Rp40.000",description:"Pilihan aplikasi premium sesuai paket yang tersedia.",detailHtml:"<h3>CHATGPT PLAN</h3><p>Go 1 Bulan Rp40.000 • 2 Bulan Rp70.000 • 3 Bulan Rp100.000.</p><p>Plus 1 Bulan Rp60.000 • 2 Bulan Rp110.000 • 3 Bulan Rp155.000.</p>",active:true},
+{id:"robux",icon:"🎮",name:"Robux Via Username",category:"Game",price:"Mulai Rp16.500",description:"Pembelian Robux via username.",detailHtml:"<h3>ROBUX VIA USERNAME</h3><p>100 Rp16.500 • 200 Rp33.000 • 300 Rp49.500 • 400 Rp66.000 • 500 Rp73.500 • 1000 Rp147.000 • 1500 Rp220.000 • 2000 Rp294.000</p>",active:true}
+],updatedAt:null};
+
+let store=load();
+const $=id=>document.getElementById(id);
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||JSON.parse(JSON.stringify(defaults))}catch(e){return JSON.parse(JSON.stringify(defaults))}}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
+function save(){store.updatedAt=new Date().toISOString();localStorage.setItem(KEY,JSON.stringify(store));render();sync()}
+function sync(){
+ const s=store.settings||{};document.title=s.storeName+" | Digital Store";
+ const h=document.querySelector(".hero h1");if(h){h.textContent=s.storeName||"HERRY STORE"}
+ const p=document.querySelector(".hero p");if(p&&s.slogan)p.textContent=s.slogan;
+ document.querySelectorAll('a[href*="wa.me/"]').forEach(a=>{if(s.whatsapp)a.href="https://wa.me/"+String(s.whatsapp).replace(/\D/g,"")});
+ document.querySelectorAll('a[href*="discord.gg/"]').forEach(a=>{if(s.discord)a.href=s.discord});
+ const grid=document.querySelector("#layanan .grid");if(!grid)return;grid.innerHTML="";
+ store.products.filter(x=>x.active!==false).forEach(x=>{const c=document.createElement("article");c.className="card product-card";c.innerHTML='<div class="icon">'+esc(x.icon)+'</div><h3>'+esc(x.name)+'</h3><p>'+esc(x.description)+'</p><span class="price-tag">'+esc(x.price)+'</span><span class="more">Lihat Detail →</span>';c.onclick=()=>{const b=$("productDetails"),d=$("detailContent");if(b&&d){d.innerHTML=x.detailHtml||"<p>Silakan hubungi admin.</p>";b.classList.add("show");b.scrollIntoView({behavior:"smooth"})}};grid.appendChild(c)})
+}
+function render(){
+ $("hsCount").textContent=store.products.length;$("hsActive").textContent=store.products.filter(x=>x.active).length;$("hsOff").textContent=store.products.filter(x=>!x.active).length;$("hsUpdated").textContent=store.updatedAt?new Date(store.updatedAt).toLocaleString("id-ID"):"Belum ada";
+ $("hsStore").value=store.settings.storeName||"";$("hsSlogan").value=store.settings.slogan||"";$("hsWA").value=store.settings.whatsapp||"";$("hsDiscord").value=store.settings.discord||"";
+ $("hsRows").innerHTML=store.products.map(x=>'<tr><td>'+esc(x.icon)+' '+esc(x.name)+'</td><td>'+esc(x.category)+'</td><td>'+esc(x.price)+'</td><td>'+(x.active?"🟢":"🔴")+'</td><td><button class="hsBtn gray small" data-e="'+esc(x.id)+'">Edit</button> <button class="hsBtn gray small" data-t="'+esc(x.id)+'">'+(x.active?"Hide":"Show")+'</button> <button class="hsBtn danger small" data-d="'+esc(x.id)+'">Hapus</button></td></tr>').join("");
+ document.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>edit(b.dataset.e));document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{let x=store.products.find(p=>p.id===b.dataset.t);x.active=!x.active;save()});document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{if(confirm("Hapus produk ini?")){store.products=store.products.filter(p=>p.id!==b.dataset.d);save()}});
+}
+function openLogin(){$("hsAdminOverlay").classList.add("show");$("hsAdminLogin").style.display="block";$("hsAdminPanel").style.display="none"}
+$("hsAdminOpen").onclick=openLogin;$("hsCloseLogin").onclick=()=>{$("hsAdminOverlay").classList.remove("show")};$("hsClosePanel").onclick=()=>{$("hsAdminOverlay").classList.remove("show")};
+$("hsLoginBtn").onclick=()=>{if($("hsUser").value.trim()===AUTH_USER&&$("hsPass").value===AUTH_PASS){$("hsAdminLogin").style.display="none";$("hsAdminPanel").style.display="block";render()}else $("hsLoginMsg").textContent="Username atau password salah."};
+$("hsLogout").onclick=()=>{$("hsAdminLogin").style.display="block";$("hsAdminPanel").style.display="none";$("hsPass").value=""};
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll(".hsNav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelectorAll(".hsSection").forEach(x=>x.classList.remove("active"));$("hs-"+b.dataset.tab).classList.add("active")});
+function fill(x){$("hsId").value=x.id;$("hsIcon").value=x.icon;$("hsName").value=x.name;$("hsCategory").value=x.category;$("hsPrice").value=x.price;$("hsDesc").value=x.description;$("hsDetail").value=x.detailHtml;$("hsStatus").value=String(x.active);$("hsEditModal").classList.add("show")}
+function edit(id){const x=store.products.find(p=>p.id===id);if(x){$("hsModalTitle").textContent="Edit Produk";fill(x)}}
+$("hsAdd").onclick=()=>{fill({id:"p_"+Date.now(),icon:"🆕",name:"",category:"Jasa",price:"Konsultasi Admin",description:"",detailHtml:"<h3>Detail Produk</h3><p>Silakan hubungi admin.</p>",active:true});$("hsModalTitle").textContent="Tambah Produk"};
+$("hsModalClose").onclick=$("hsCancelProduct").onclick=()=>{$("hsEditModal").classList.remove("show")};
+$("hsSaveProduct").onclick=()=>{const id=$("hsId").value,x={id,icon:$("hsIcon").value||"🛍️",name:$("hsName").value||"Produk Baru",category:$("hsCategory").value||"Jasa",price:$("hsPrice").value||"Konsultasi Admin",description:$("hsDesc").value,detailHtml:$("hsDetail").value,active:$("hsStatus").value==="true"};const i=store.products.findIndex(p=>p.id===id);if(i<0)store.products.push(x);else store.products[i]=x;save();$("hsEditModal").classList.remove("show")};
+$("hsSaveSite").onclick=()=>{store.settings={storeName:$("hsStore").value||"HERRY STORE",slogan:$("hsSlogan").value,whatsapp:$("hsWA").value,discord:$("hsDiscord").value};save();alert("Pengaturan tersimpan.")};
+$("hsExport").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(store,null,2)],{type:"application/json"}));a.download="herrystore-backup.json";a.click()};
+$("hsImport").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x.products)throw Error("Format salah");store=x;save();alert("Import berhasil")}catch(err){alert(err.message)}};r.readAsText(f)};
+$("hsReset").onclick=()=>{if(confirm("Reset semua data?")){store=JSON.parse(JSON.stringify(defaults));save()}};
+sync();
+})();
+</script>
+
 </body>
 </html>
